@@ -42,6 +42,12 @@ export const SIZE={easy:10,medium:12,hard:15},COUNT={easy:6,medium:9,hard:13},MA
 export const D1=[[0,1],[1,0]],D2=[...D1,[1,1]],D3=[...D2,[-1,1],[0,-1],[-1,0],[-1,-1],[1,-1]],DIRS={easy:D1,medium:D2,hard:D3};
 export function vocabPool(list,lv,maxLen,min){
   const all=[...new Set(list.map(clean))].filter(w=>w.length>=3&&w.length<=maxLen.hard);
+  // Easy (ages 5-7) tries the very shortest words first (6 letters or fewer), then 7, then 8
+  for(const cap of lv==='easy'?[6,7,8]:[Infinity]){
+    const p=all.filter(w=>w.length<=Math.min(cap,maxLen[lv]));
+    if(p.length>=min)return p;
+  }
+  if(lv==='easy')return [...all].sort((a,b)=>a.length-b.length).slice(0,min);   // too few short words: use the shortest ones there are
   const pool=all.filter(w=>w.length<=maxLen[lv]);
   return pool.length>=min?pool:all;
 }

@@ -69,7 +69,7 @@ function promoPrint(isKey){
 }
 function sheet(th,p,key,ref,lv){
   const mode=$('#stk').value,c=CP[th.cat]||CP.old_testament_stories,on=mode!=='none';
-  return`<article class="sheet lv-${lv}${mode==='bw'?' bw':''}${p.type==='wordsearch'||p.type==='crossword'?' compact':''}" data-floor="${p.type==='wordsearch'?1:p.type==='crossword'?0.96:0.78}" style="--acc:${c[0]};--accd:${c[1]}"><div class="name-line"><span>Name</span><i></i><span>Date</span><i></i></div>
+  return`<article class="sheet lv-${lv}${mode==='bw'?' bw':''}${p.type==='wordsearch'||p.type==='crossword'?' compact':''}" data-floor="${p.type==='wordsearch'?1:p.type==='crossword'?0.96:0.66}" style="--acc:${c[0]};--accd:${c[1]}"><div class="name-line"><span>Name</span><i></i><span>Date</span><i></i></div>
   <div class="band">${on?img(th.stk[0]):''}<h2>${esc(th.title)}</h2>${on?img(th.stk[1]):''}</div><p class="sub">${esc(NAMES[p.type])}${key?' – Answer Key':''}${ref?' · '+esc(ref):''}</p>
   ${key?'<div style="height:.3in"></div>':`<p class="how">${how(p)}</p>`}${body(p,key,lv)}
   <div class="strip">${on?th.stk.slice(2).map(img).join(''):''}</div>
@@ -140,7 +140,7 @@ function fitSheets(){
     var kids=[].slice.call(s.children);
     var set=function(z){kids.forEach(function(k){k.style.zoom=z})};
     var over=function(){return s.scrollHeight>s.clientHeight+1};
-    var floor=parseFloat(s.getAttribute('data-floor'))||0.78;   // word search and crossword text must stay large
+    var floor=parseFloat(s.getAttribute('data-floor'))||0.66;   // word search and crossword text must stay large
     set(1);
     if(!over())return;
     var st=s.querySelector('.strip');if(st)st.style.display='none';   // 1. drop the decorative sticker row

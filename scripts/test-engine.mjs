@@ -146,3 +146,13 @@ for (const lv of ['easy', 'medium', 'hard']) {
   }
 }
 console.log('word search slots OK');
+
+// easy (ages 5-7) uses the shortest words available: 6 letters or fewer whenever a theme has enough of them
+{
+  const noah = D.themes.find((t) => /Noah/.test(t.title));
+  for (const kind of [wordsearch, letters]) {
+    const p = kind(noah.vocab, 'easy', rng(11)), ws = p.words || p.items.map((i) => i.a);
+    assert.ok(ws.length >= 6 && ws.every((w) => w.length <= 6), 'easy words are short: ' + ws.join(' '));
+  }
+  console.log('easy short words OK');
+}
